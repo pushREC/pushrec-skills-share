@@ -1,0 +1,713 @@
+{
+  "schema_version": "1.1.0",
+  "category": "image",
+  "description": "FAL.ai image generation models - 9 top-tier models for production use",
+  "api_docs": "~/api-docs/fal-ai/",
+  "models": {
+    "flux-schnell": {
+      "id": "flux-schnell",
+      "name": "FLUX.1 [schnell]",
+      "endpoint": "fal-ai/flux/schnell",
+      "provider": "Black Forest Labs",
+      "version": "1.0",
+      "speed_tier": "fast",
+      "quality_tier": "standard",
+      "capabilities": {
+        "text_to_image": true,
+        "image_to_image": false,
+        "inpainting": false,
+        "lora_support": false,
+        "text_rendering": false,
+        "native_4k": false
+      },
+      "parameters": {
+        "required": ["prompt"],
+        "optional": {
+          "image_size": {
+            "type": "enum",
+            "default": "landscape_4_3",
+            "enum_values": ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9"],
+            "description": "Output image dimensions"
+          },
+          "num_inference_steps": {
+            "type": "integer",
+            "default": 4,
+            "min": 1,
+            "max": 8,
+            "description": "Quality vs speed tradeoff"
+          },
+          "seed": {
+            "type": "integer",
+            "default": null,
+            "description": "Random seed for reproducibility"
+          },
+          "num_images": {
+            "type": "integer",
+            "default": 1,
+            "min": 1,
+            "max": 4,
+            "description": "Batch size"
+          },
+          "enable_safety_checker": {
+            "type": "boolean",
+            "default": true,
+            "description": "Enable NSFW filtering"
+          }
+        }
+      },
+      "pricing": {
+        "unit": "megapixel",
+        "price_usd": 0.003
+      },
+      "output": {
+        "type": "images",
+        "max_resolution": {"width": 1024, "height": 1024},
+        "formats": ["png", "jpeg", "webp"]
+      },
+      "generation_time": "1-4 seconds",
+      "notes": "Fastest FLUX model. Best for rapid iteration and real-time previews."
+    },
+
+    "flux-dev": {
+      "id": "flux-dev",
+      "name": "FLUX.1 [dev]",
+      "endpoint": "fal-ai/flux/dev",
+      "provider": "Black Forest Labs",
+      "version": "1.0",
+      "speed_tier": "standard",
+      "quality_tier": "high",
+      "capabilities": {
+        "text_to_image": true,
+        "image_to_image": false,
+        "inpainting": false,
+        "lora_support": false,
+        "text_rendering": false,
+        "native_4k": false
+      },
+      "parameters": {
+        "required": ["prompt"],
+        "optional": {
+          "image_size": {
+            "type": "enum",
+            "default": "landscape_4_3",
+            "enum_values": ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9"],
+            "description": "Output image dimensions"
+          },
+          "num_inference_steps": {
+            "type": "integer",
+            "default": 28,
+            "min": 1,
+            "max": 50,
+            "description": "Quality steps (28 recommended)"
+          },
+          "guidance_scale": {
+            "type": "float",
+            "default": 3.5,
+            "min": 1.0,
+            "max": 20.0,
+            "description": "Prompt adherence strength"
+          },
+          "seed": {
+            "type": "integer",
+            "default": null,
+            "description": "Random seed for reproducibility"
+          },
+          "num_images": {
+            "type": "integer",
+            "default": 1,
+            "min": 1,
+            "max": 4,
+            "description": "Batch size"
+          },
+          "enable_safety_checker": {
+            "type": "boolean",
+            "default": true,
+            "description": "Enable NSFW filtering"
+          }
+        }
+      },
+      "pricing": {
+        "unit": "megapixel",
+        "price_usd": 0.025
+      },
+      "output": {
+        "type": "images",
+        "max_resolution": {"width": 1024, "height": 1024},
+        "formats": ["png", "jpeg", "webp"]
+      },
+      "generation_time": "5-10 seconds",
+      "notes": "Best quality/speed balance. 12B parameters. Recommended for development and testing."
+    },
+
+    "flux-pro": {
+      "id": "flux-pro",
+      "name": "FLUX.1 [pro] v1.1",
+      "endpoint": "fal-ai/flux-pro/v1.1",
+      "provider": "Black Forest Labs",
+      "version": "1.1",
+      "speed_tier": "standard",
+      "quality_tier": "high",
+      "capabilities": {
+        "text_to_image": true,
+        "image_to_image": false,
+        "inpainting": false,
+        "lora_support": false,
+        "text_rendering": true,
+        "native_4k": false
+      },
+      "parameters": {
+        "required": ["prompt"],
+        "optional": {
+          "image_size": {
+            "type": "enum",
+            "default": "landscape_4_3",
+            "enum_values": ["square_hd", "square", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9"],
+            "description": "Output image dimensions"
+          },
+          "num_inference_steps": {
+            "type": "integer",
+            "default": 28,
+            "min": 1,
+            "max": 50,
+            "description": "Quality steps"
+          },
+          "guidance_scale": {
+            "type": "float",
+            "default": 3.5,
+            "min": 1.0,
+            "max": 20.0,
+            "description": "Prompt adherence strength"
+          },
+          "safety_tolerance": {
+            "type": "integer",
+            "default": 2,
+            "min": 1,
+            "max": 6,
+            "description": "Content filtering level"
+          },
+          "seed": {
+            "type": "integer",
+            "default": null,
+            "description": "Random seed for reproducibility"
+          }
+        }
+      },
+      "pricing": {
+        "unit": "megapixel",
+        "price_usd": 0.04
+      },
+      "output": {
+        "type": "images",
+        "max_resolution": {"width": 2048, "height": 2048},
+        "formats": ["png", "jpeg", "webp"]
+      },
+      "generation_time": "10-15 seconds",
+      "notes": "Production-quality images. Enhanced prompt understanding. Best for commercial use."
+    },
+
+    "flux-ultra": {
+      "id": "flux-ultra",
+      "name": "FLUX.1 [pro] v1.1 Ultra",
+      "endpoint": "fal-ai/flux-pro/v1.1-ultra",
+      "provider": "Black Forest Labs",
+      "version": "1.1-ultra",
+      "speed_tier": "premium",
+      "quality_tier": "ultra",
+      "capabilities": {
+        "text_to_image": true,
+        "image_to_image": false,
+        "inpainting": false,
+        "lora_support": false,
+        "text_rendering": true,
+        "native_4k": true
+      },
+      "parameters": {
+        "required": ["prompt"],
+        "optional": {
+          "aspect_ratio": {
+            "type": "enum",
+            "default": "16:9",
+            "enum_values": ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16", "9:21"],
+            "description": "Output aspect ratio"
+          },
+          "raw": {
+            "type": "boolean",
+            "default": false,
+            "description": "Less processed, more natural aesthetic"
+          },
+          "safety_tolerance": {
+            "type": "integer",
+            "default": 2,
+            "min": 1,
+            "max": 6,
+            "description": "Content filtering level"
+          },
+          "seed": {
+            "type": "integer",
+            "default": null,
+            "description": "Random seed for reproducibility"
+          }
+        }
+      },
+      "pricing": {
+        "unit": "image",
+        "price_usd": 0.06
+      },
+      "output": {
+        "type": "images",
+        "max_resolution": {"width": 4096, "height": 4096},
+        "formats": ["png", "jpeg", "webp"]
+      },
+      "generation_time": "15-25 seconds",
+      "notes": "Maximum quality with native 4K output. Best for production and print."
+    },
+
+    "seedream": {
+      "id": "seedream",
+      "name": "Seedream 4.5",
+      "endpoint": "fal-ai/bytedance/seedream/v4.5/text-to-image",
+      "provider": "ByteDance",
+      "version": "4.5",
+      "speed_tier": "standard",
+      "quality_tier": "high",
+      "capabilities": {
+        "text_to_image": true,
+        "image_to_image": true,
+        "inpainting": false,
+        "lora_support": false,
+        "text_rendering": true,
+        "native_4k": true,
+        "reference_images": true,
+        "max_reference_images": 10
+      },
+      "parameters": {
+        "required": ["prompt"],
+        "optional": {
+          "image_size": {
+            "type": "enum",
+            "default": "square_hd",
+            "enum_values": ["square", "square_hd", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9", "auto_2K", "auto_4K"],
+            "description": "Output image dimensions"
+          },
+          "num_images": {
+            "type": "integer",
+            "default": 1,
+            "min": 1,
+            "max": 6,
+            "description": "Number of images to generate"
+          },
+          "seed": {
+            "type": "integer",
+            "default": null,
+            "description": "Random seed for reproducibility"
+          },
+          "enable_safety_checker": {
+            "type": "boolean",
+            "default": true,
+            "description": "Enable content filtering"
+          }
+        }
+      },
+      "pricing": {
+        "unit": "image",
+        "price_usd": 0.04
+      },
+      "output": {
+        "type": "images",
+        "max_resolution": {"width": 4096, "height": 4096},
+        "formats": ["png", "jpeg", "webp"]
+      },
+      "generation_time": "3-5 seconds",
+      "notes": "Excellent for artistic/creative images. Superior text rendering and multi-image consistency."
+    },
+
+    "recraft": {
+      "id": "recraft",
+      "name": "Recraft V3",
+      "endpoint": "fal-ai/recraft/v3/text-to-image",
+      "provider": "Recraft",
+      "version": "3.0",
+      "speed_tier": "standard",
+      "quality_tier": "high",
+      "capabilities": {
+        "text_to_image": true,
+        "image_to_image": false,
+        "inpainting": false,
+        "lora_support": false,
+        "text_rendering": true,
+        "native_4k": false,
+        "vector_output": true
+      },
+      "parameters": {
+        "required": ["prompt"],
+        "optional": {
+          "image_size": {
+            "type": "object",
+            "default": {"width": 1024, "height": 1024},
+            "description": "Custom width/height dimensions"
+          },
+          "style": {
+            "type": "enum",
+            "default": "realistic_image",
+            "enum_values": ["realistic_image", "digital_illustration", "vector_illustration", "icon"],
+            "description": "Output style"
+          },
+          "seed": {
+            "type": "integer",
+            "default": null,
+            "description": "Random seed for reproducibility"
+          }
+        }
+      },
+      "pricing": {
+        "unit": "image",
+        "price_usd": 0.04,
+        "notes": "Vector output: $0.08/image"
+      },
+      "output": {
+        "type": "images",
+        "max_resolution": {"width": 2048, "height": 2048},
+        "formats": ["png", "jpeg", "svg"]
+      },
+      "generation_time": "5-10 seconds",
+      "notes": "Best for design work and vector illustrations. Excellent text rendering."
+    },
+
+    "ideogram": {
+      "id": "ideogram",
+      "name": "Ideogram v2A Turbo",
+      "endpoint": "fal-ai/ideogram/v2a/turbo",
+      "provider": "Ideogram",
+      "version": "2a-turbo",
+      "speed_tier": "fast",
+      "quality_tier": "high",
+      "capabilities": {
+        "text_to_image": true,
+        "image_to_image": false,
+        "inpainting": false,
+        "lora_support": false,
+        "text_rendering": true,
+        "native_4k": false
+      },
+      "parameters": {
+        "required": ["prompt"],
+        "optional": {
+          "aspect_ratio": {
+            "type": "enum",
+            "default": "1:1",
+            "enum_values": ["1:1", "16:9", "9:16", "4:3", "3:4"],
+            "description": "Output aspect ratio"
+          },
+          "seed": {
+            "type": "integer",
+            "default": null,
+            "description": "Random seed for reproducibility"
+          }
+        }
+      },
+      "pricing": {
+        "unit": "image",
+        "price_usd": 0.03
+      },
+      "output": {
+        "type": "images",
+        "max_resolution": {"width": 1024, "height": 1024},
+        "formats": ["png", "jpeg"]
+      },
+      "generation_time": "3-5 seconds",
+      "notes": "Best-in-class text rendering. Ideal for images with typography, logos, and posters."
+    },
+
+    "nano-banana-pro": {
+      "id": "nano-banana-pro",
+      "name": "Nano Banana Pro (Gemini 3 Pro Image)",
+      "endpoint": "fal-ai/nano-banana-pro",
+      "provider": "Google DeepMind",
+      "version": "gemini-3-pro-image",
+      "speed_tier": "standard",
+      "quality_tier": "ultra",
+      "capabilities": {
+        "text_to_image": true,
+        "image_to_image": true,
+        "inpainting": false,
+        "lora_support": false,
+        "text_rendering": true,
+        "native_4k": true,
+        "multi_reference": true,
+        "web_search": true
+      },
+      "parameters": {
+        "required": ["prompt"],
+        "optional": {
+          "num_images": {
+            "type": "integer",
+            "default": 1,
+            "min": 1,
+            "max": 4,
+            "description": "Number of images to generate"
+          },
+          "aspect_ratio": {
+            "type": "enum",
+            "default": "1:1",
+            "enum_values": ["21:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5", "3:4", "2:3", "9:16"],
+            "description": "Output aspect ratio"
+          },
+          "resolution": {
+            "type": "enum",
+            "default": "1K",
+            "enum_values": ["1K", "2K", "4K"],
+            "description": "Output resolution tier (4K doubles cost)"
+          },
+          "output_format": {
+            "type": "enum",
+            "default": "png",
+            "enum_values": ["jpeg", "png", "webp"],
+            "description": "Output image format"
+          },
+          "enable_web_search": {
+            "type": "boolean",
+            "default": false,
+            "description": "Ground generation with web search (+$0.015)"
+          }
+        }
+      },
+      "pricing": {
+        "unit": "image",
+        "price_usd": 0.15,
+        "notes": "4K: $0.30, Web search: +$0.015"
+      },
+      "output": {
+        "type": "images",
+        "max_resolution": {"width": 5120, "height": 2880},
+        "formats": ["png", "jpeg", "webp"]
+      },
+      "generation_time": "3-8 seconds",
+      "notes": "Google's state-of-the-art model. Unprecedented fidelity, accurate text rendering, 4K support, and web search grounding.",
+      "api_docs_ref": "~/api-docs/fal-ai/round-3/agent-15-nano-banana-pro.md"
+    },
+
+    "nano-banana-pro-edit": {
+      "id": "nano-banana-pro-edit",
+      "name": "Nano Banana Pro Edit (Gemini 3 Pro Image)",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "provider": "Google DeepMind",
+      "version": "gemini-3-pro-image",
+      "speed_tier": "standard",
+      "quality_tier": "ultra",
+      "capabilities": {
+        "text_to_image": false,
+        "image_to_image": true,
+        "image_editing": true,
+        "multi_reference": true,
+        "max_reference_images": 14,
+        "character_consistency": true,
+        "style_transfer": true,
+        "text_rendering": true,
+        "native_4k": true
+      },
+      "parameters": {
+        "required": ["prompt", "image_urls"],
+        "optional": {
+          "num_images": {
+            "type": "integer",
+            "default": 1,
+            "min": 1,
+            "max": 4,
+            "description": "Number of output variations"
+          },
+          "aspect_ratio": {
+            "type": "enum",
+            "default": "auto",
+            "enum_values": ["auto", "21:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5", "3:4", "2:3", "9:16"],
+            "description": "Output aspect ratio (auto preserves source)"
+          },
+          "resolution": {
+            "type": "enum",
+            "default": "1K",
+            "enum_values": ["1K", "2K", "4K"],
+            "description": "Output resolution tier (4K doubles cost)"
+          },
+          "output_format": {
+            "type": "enum",
+            "default": "png",
+            "enum_values": ["jpeg", "png", "webp"],
+            "description": "Output image format"
+          },
+          "enable_web_search": {
+            "type": "boolean",
+            "default": false,
+            "description": "Ground generation with web search (+$0.015)"
+          }
+        }
+      },
+      "pricing": {
+        "unit": "image",
+        "price_usd": 0.15,
+        "notes": "4K: $0.30, Web search: +$0.015"
+      },
+      "output": {
+        "type": "images",
+        "max_resolution": {"width": 5120, "height": 2880},
+        "formats": ["png", "jpeg", "webp"]
+      },
+      "generation_time": "3-8 seconds",
+      "notes": "Multi-reference image editing. Up to 14 reference images for style transfer, character consistency, and composite creation.",
+      "api_docs_ref": "~/api-docs/fal-ai/round-3/agent-15-nano-banana-pro.md"
+    },
+
+    "nano-banana-2": {
+      "id": "nano-banana-2",
+      "name": "Nano Banana 2 (Gemini 3.1 Flash Image)",
+      "endpoint": "fal-ai/nano-banana-2",
+      "provider": "Google DeepMind",
+      "version": "gemini-3.1-flash-image",
+      "speed_tier": "fast",
+      "quality_tier": "ultra",
+      "capabilities": {
+        "text_to_image": true,
+        "image_to_image": true,
+        "inpainting": false,
+        "lora_support": false,
+        "text_rendering": true,
+        "native_4k": true,
+        "multi_reference": true,
+        "web_search": true,
+        "character_consistency": true,
+        "max_characters": 5
+      },
+      "parameters": {
+        "required": ["prompt"],
+        "optional": {
+          "num_images": {
+            "type": "integer",
+            "default": 1,
+            "min": 1,
+            "max": 4,
+            "description": "Number of images to generate"
+          },
+          "aspect_ratio": {
+            "type": "enum",
+            "default": "auto",
+            "enum_values": ["auto", "21:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5", "3:4", "2:3", "9:16"],
+            "description": "Output aspect ratio"
+          },
+          "resolution": {
+            "type": "enum",
+            "default": "1K",
+            "enum_values": ["0.5K", "1K", "2K", "4K"],
+            "description": "Output resolution tier (0.5K=$0.06, 1K=$0.08, 2K=$0.12, 4K=$0.16)"
+          },
+          "output_format": {
+            "type": "enum",
+            "default": "png",
+            "enum_values": ["jpeg", "png", "webp"],
+            "description": "Output image format"
+          },
+          "enable_web_search": {
+            "type": "boolean",
+            "default": false,
+            "description": "Ground generation with real-time web data (+$0.015)"
+          },
+          "seed": {
+            "type": "integer",
+            "default": null,
+            "description": "Random seed for reproducibility"
+          },
+          "safety_tolerance": {
+            "type": "enum",
+            "default": "4",
+            "enum_values": ["1", "2", "3", "4", "5", "6"],
+            "description": "Content safety level (1=strictest, 6=least strict)"
+          }
+        }
+      },
+      "pricing": {
+        "unit": "image",
+        "price_usd": 0.08,
+        "notes": "0.5K=$0.06, 1K=$0.08, 2K=$0.12, 4K=$0.16, Web search: +$0.015"
+      },
+      "output": {
+        "type": "images",
+        "max_resolution": {"width": 5120, "height": 2880},
+        "formats": ["png", "jpeg", "webp"]
+      },
+      "generation_time": "2-5 seconds",
+      "notes": "Google's fast Flash image model. Character consistency (5 people), accurate text rendering, 4K, web-grounded generation. ~2x faster than Pro at nearly half the cost."
+    },
+
+    "nano-banana-2-edit": {
+      "id": "nano-banana-2-edit",
+      "name": "Nano Banana 2 Edit (Gemini 3.1 Flash Image)",
+      "endpoint": "fal-ai/nano-banana-2/edit",
+      "provider": "Google DeepMind",
+      "version": "gemini-3.1-flash-image",
+      "speed_tier": "fast",
+      "quality_tier": "ultra",
+      "capabilities": {
+        "text_to_image": false,
+        "image_to_image": true,
+        "image_editing": true,
+        "multi_reference": true,
+        "max_reference_images": 14,
+        "character_consistency": true,
+        "max_characters": 5,
+        "style_transfer": true,
+        "text_rendering": true,
+        "native_4k": true,
+        "web_search": true
+      },
+      "parameters": {
+        "required": ["prompt", "image_urls"],
+        "optional": {
+          "num_images": {
+            "type": "integer",
+            "default": 1,
+            "min": 1,
+            "max": 4,
+            "description": "Number of output variations"
+          },
+          "aspect_ratio": {
+            "type": "enum",
+            "default": "auto",
+            "enum_values": ["auto", "21:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5", "3:4", "2:3", "9:16"],
+            "description": "Output aspect ratio (auto preserves source)"
+          },
+          "resolution": {
+            "type": "enum",
+            "default": "1K",
+            "enum_values": ["0.5K", "1K", "2K", "4K"],
+            "description": "Output resolution tier (0.5K=$0.06, 1K=$0.08, 2K=$0.12, 4K=$0.16)"
+          },
+          "output_format": {
+            "type": "enum",
+            "default": "png",
+            "enum_values": ["jpeg", "png", "webp"],
+            "description": "Output image format"
+          },
+          "enable_web_search": {
+            "type": "boolean",
+            "default": false,
+            "description": "Ground generation with real-time web data (+$0.015)"
+          },
+          "seed": {
+            "type": "integer",
+            "default": null,
+            "description": "Random seed for reproducibility"
+          }
+        }
+      },
+      "pricing": {
+        "unit": "image",
+        "price_usd": 0.08,
+        "notes": "0.5K=$0.06, 1K=$0.08, 2K=$0.12, 4K=$0.16, Web search: +$0.015"
+      },
+      "output": {
+        "type": "images",
+        "max_resolution": {"width": 5120, "height": 2880},
+        "formats": ["png", "jpeg", "webp"]
+      },
+      "generation_time": "2-5 seconds",
+      "notes": "Fast multi-reference image editing. Up to 14 reference images. Character consistency for up to 5 people."
+    }
+  }
+}

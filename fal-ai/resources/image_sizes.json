@@ -1,0 +1,65 @@
+{
+  "presets": {
+    "square": {
+      "width": 1024,
+      "height": 1024,
+      "aspect_ratio": "1:1",
+      "description": "Standard square - social posts, thumbnails",
+      "megapixels": 1.0
+    },
+    "square_hd": {
+      "width": 2048,
+      "height": 2048,
+      "aspect_ratio": "1:1",
+      "description": "High-definition square - quality prints",
+      "megapixels": 4.2
+    },
+    "portrait_4_3": {
+      "width": 1536,
+      "height": 2048,
+      "aspect_ratio": "4:3",
+      "description": "Portrait 4:3 - mobile screens, posters",
+      "megapixels": 3.1
+    },
+    "portrait_16_9": {
+      "width": 1152,
+      "height": 2048,
+      "aspect_ratio": "16:9",
+      "description": "Portrait 16:9 - phone backgrounds",
+      "megapixels": 2.4
+    },
+    "landscape_4_3": {
+      "width": 2048,
+      "height": 1536,
+      "aspect_ratio": "4:3",
+      "description": "Landscape 4:3 - desktop wallpapers, prints",
+      "megapixels": 3.1
+    },
+    "landscape_16_9": {
+      "width": 2048,
+      "height": 1152,
+      "aspect_ratio": "16:9",
+      "description": "Landscape 16:9 - presentations, banners",
+      "megapixels": 2.4
+    },
+    "auto_2K": {
+      "max_dimension": 2560,
+      "aspect_ratio": "auto",
+      "description": "Auto-optimized up to 2K resolution",
+      "megapixels": "up to 3.7"
+    },
+    "auto_4K": {
+      "max_dimension": 4096,
+      "aspect_ratio": "auto",
+      "description": "Maximum quality - up to 4K resolution",
+      "megapixels": "up to 16.8"
+    }
+  },
+  "constraints": {
+    "min_dimension": 1920,
+    "max_dimension": 4096,
+    "min_total_pixels": 3686400,
+    "max_total_pixels": 16777216,
+    "note": "Width and height must be between 1920 and 4096"
+  }
+}

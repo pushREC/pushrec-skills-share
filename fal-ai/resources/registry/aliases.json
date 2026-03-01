@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.1.0",
+  "description": "Model aliases and shortcuts for common use cases",
+  "api_docs": "~/api-docs/fal-ai/",
+
+  "aliases": {
+    "flux": "flux-schnell",
+    "fast": "flux-schnell",
+    "quick": "flux-schnell",
+    "dev": "flux-dev",
+    "pro": "flux-pro",
+    "best": "flux-ultra",
+    "ultra": "flux-ultra",
+    "4k": "flux-ultra",
+    "hq": "flux-ultra",
+
+    "text": "ideogram",
+    "typography": "ideogram",
+    "logo": "ideogram",
+    "poster": "ideogram",
+
+    "vector": "recraft",
+    "svg": "recraft",
+    "illustration": "recraft",
+    "design": "recraft",
+
+    "artistic": "seedream",
+    "creative": "seedream",
+
+    "banana": "nano-banana-pro",
+    "nano": "nano-banana-pro",
+    "gemini": "nano-banana-pro",
+    "gemini3": "nano-banana-pro",
+    "google": "nano-banana-pro",
+    "banana-edit": "nano-banana-pro-edit",
+    "style-transfer": "nano-banana-pro-edit",
+    "multi-ref": "nano-banana-pro-edit",
+
+    "banana2": "nano-banana-2",
+    "nano2": "nano-banana-2",
+    "gemini-flash": "nano-banana-2",
+    "flash": "nano-banana-2",
+    "banana2-edit": "nano-banana-2-edit",
+    "nano2-edit": "nano-banana-2-edit",
+
+    "video": "veo3",
+    "cinematic": "veo3",
+    "audio": "veo3",
+
+    "video-fast": "kling",
+    "video-cheap": "kling",
+    "motion": "kling",
+
+    "animate": "luma-ray",
+    "i2v": "luma-ray",
+    "image-to-video": "luma-ray",
+
+    "video-budget": "wan",
+    "quick-video": "wan",
+
+    "opensource": "hunyuan",
+    "v2v": "hunyuan",
+    "video-to-video": "hunyuan"
+  },
+
+  "capability_aliases": {
+    "text_in_image": ["ideogram", "recraft", "seedream", "nano-banana-pro", "nano-banana-2"],
+    "native_4k": ["flux-ultra", "seedream", "nano-banana-pro", "nano-banana-pro-edit", "nano-banana-2", "nano-banana-2-edit"],
+    "fastest_image": ["flux-schnell"],
+    "cheapest_image": ["flux-schnell"],
+    "best_quality_image": ["flux-ultra", "nano-banana-pro", "nano-banana-2"],
+    "vector_output": ["recraft"],
+    "multi_reference": ["nano-banana-pro-edit", "nano-banana-2-edit", "seedream"],
+    "style_transfer": ["nano-banana-pro-edit", "nano-banana-2-edit"],
+    "web_search": ["nano-banana-pro", "nano-banana-2"],
+    "character_consistency": ["nano-banana-pro", "nano-banana-2", "nano-banana-2-edit"],
+    "text_to_video": ["veo3", "kling", "hunyuan"],
+    "image_to_video": ["veo3", "kling", "luma-ray", "wan"],
+    "video_to_video": ["hunyuan"],
+    "audio_generation": ["veo3"],
+    "fastest_video": ["kling", "wan"],
+    "cheapest_video": ["kling", "wan"]
+  },
+
+  "category_defaults": {
+    "image": "flux-schnell",
+    "video": "veo3",
+    "premium_image": "nano-banana-pro",
+    "fast_premium_image": "nano-banana-2"
+  },
+
+  "recommendations": {
+    "rapid_prototyping": "flux-schnell",
+    "production_quality": "flux-ultra",
+    "premium_production": "nano-banana-pro",
+    "fast_premium": "nano-banana-2",
+    "logos_and_text": "ideogram",
+    "illustrations": "recraft",
+    "creative_art": "seedream",
+    "style_consistency": "nano-banana-pro-edit",
+    "fast_style_consistency": "nano-banana-2-edit",
+    "multi_reference_editing": "nano-banana-pro-edit",
+    "cinematic_video": "veo3",
+    "budget_video": "kling",
+    "photo_animation": "luma-ray"
+  }
+}

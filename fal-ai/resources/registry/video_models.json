@@ -1,0 +1,357 @@
+{
+  "schema_version": "1.0.0",
+  "category": "video",
+  "description": "FAL.ai video generation models - 5 top-tier models for production use",
+  "models": {
+    "veo3": {
+      "id": "veo3",
+      "name": "Google Veo 3",
+      "endpoint": "fal-ai/veo3",
+      "provider": "Google",
+      "version": "3.0",
+      "speed_tier": "premium",
+      "quality_tier": "ultra",
+      "capabilities": {
+        "text_to_video": true,
+        "image_to_video": true,
+        "video_to_video": false,
+        "audio_generation": true
+      },
+      "parameters": {
+        "required": ["prompt"],
+        "optional": {
+          "aspect_ratio": {
+            "type": "enum",
+            "default": "16:9",
+            "enum_values": ["16:9", "9:16"],
+            "description": "Video aspect ratio"
+          },
+          "duration": {
+            "type": "enum",
+            "default": "8",
+            "enum_values": ["4", "6", "8"],
+            "description": "Video duration in seconds"
+          },
+          "resolution": {
+            "type": "enum",
+            "default": "720p",
+            "enum_values": ["720p", "1080p"],
+            "description": "Output resolution"
+          },
+          "generate_audio": {
+            "type": "boolean",
+            "default": true,
+            "description": "Enable native audio generation"
+          },
+          "negative_prompt": {
+            "type": "string",
+            "default": "",
+            "description": "What to avoid in generation"
+          },
+          "seed": {
+            "type": "integer",
+            "default": null,
+            "description": "Random seed for reproducibility"
+          },
+          "auto_fix": {
+            "type": "boolean",
+            "default": true,
+            "description": "Auto-correct generation issues"
+          }
+        }
+      },
+      "pricing": {
+        "unit": "second",
+        "price_usd": 0.40,
+        "tier_pricing": {
+          "without_audio": 0.20,
+          "with_audio": 0.40,
+          "fast_without_audio": 0.10,
+          "fast_with_audio": 0.15
+        }
+      },
+      "output": {
+        "type": "video",
+        "max_resolution": {"width": 1920, "height": 1080},
+        "max_duration_seconds": 8,
+        "frame_rate": 24,
+        "formats": ["mp4"]
+      },
+      "generation_time": "60-180 seconds",
+      "notes": "Google's flagship video model. Only model with native audio generation. Highest quality."
+    },
+
+    "kling": {
+      "id": "kling",
+      "name": "Kling Video 2.5 Turbo Pro",
+      "endpoint": "fal-ai/kling-video/v2.5-turbo/pro/text-to-video",
+      "provider": "Kuaishou",
+      "version": "2.5-turbo",
+      "speed_tier": "fast",
+      "quality_tier": "high",
+      "capabilities": {
+        "text_to_video": true,
+        "image_to_video": true,
+        "video_to_video": false,
+        "audio_generation": false
+      },
+      "parameters": {
+        "required": ["prompt"],
+        "optional": {
+          "duration": {
+            "type": "enum",
+            "default": "5",
+            "enum_values": ["5", "10"],
+            "description": "Video duration in seconds"
+          },
+          "aspect_ratio": {
+            "type": "enum",
+            "default": "16:9",
+            "enum_values": ["16:9", "9:16", "1:1"],
+            "description": "Video aspect ratio"
+          },
+          "negative_prompt": {
+            "type": "string",
+            "default": "",
+            "description": "What to avoid in generation"
+          }
+        }
+      },
+      "pricing": {
+        "unit": "second",
+        "price_usd": 0.07,
+        "tier_pricing": {
+          "audio_off": 0.07,
+          "audio_on": 0.14
+        }
+      },
+      "output": {
+        "type": "video",
+        "max_resolution": {"width": 1920, "height": 1080},
+        "max_duration_seconds": 10,
+        "frame_rate": 24,
+        "formats": ["mp4"]
+      },
+      "generation_time": "30-90 seconds",
+      "notes": "Cost-effective video generation. Excellent motion fluidity and realism."
+    },
+
+    "luma-ray": {
+      "id": "luma-ray",
+      "name": "Luma Ray 2",
+      "endpoint": "fal-ai/luma-dream-machine/ray-2/image-to-video",
+      "provider": "Luma AI",
+      "version": "ray-2",
+      "speed_tier": "standard",
+      "quality_tier": "high",
+      "capabilities": {
+        "text_to_video": false,
+        "image_to_video": true,
+        "video_to_video": false,
+        "audio_generation": false
+      },
+      "parameters": {
+        "required": ["prompt", "image_url"],
+        "optional": {
+          "resolution": {
+            "type": "enum",
+            "default": "720p",
+            "enum_values": ["540p", "720p", "1080p"],
+            "description": "Output resolution"
+          },
+          "duration": {
+            "type": "enum",
+            "default": "5",
+            "enum_values": ["5", "9"],
+            "description": "Video duration in seconds"
+          },
+          "end_image_url": {
+            "type": "string",
+            "default": null,
+            "description": "Target end frame for morphing"
+          },
+          "loop": {
+            "type": "boolean",
+            "default": false,
+            "description": "Create seamless loop"
+          },
+          "seed": {
+            "type": "integer",
+            "default": null,
+            "description": "Random seed for reproducibility"
+          }
+        }
+      },
+      "pricing": {
+        "unit": "video",
+        "price_usd": 0.50,
+        "tier_pricing": {
+          "5s": 0.50,
+          "9s": 1.00,
+          "1080p_5s": 2.00,
+          "1080p_9s": 4.00
+        }
+      },
+      "output": {
+        "type": "video",
+        "max_resolution": {"width": 1920, "height": 1080},
+        "max_duration_seconds": 9,
+        "frame_rate": 24,
+        "formats": ["mp4"]
+      },
+      "generation_time": "60-120 seconds",
+      "notes": "HDR support. Studio-grade output. Excellent for cinematic image animation."
+    },
+
+    "wan": {
+      "id": "wan",
+      "name": "WAN 2.1",
+      "endpoint": "fal-ai/wan-i2v",
+      "provider": "Alibaba",
+      "version": "2.1",
+      "speed_tier": "fast",
+      "quality_tier": "standard",
+      "capabilities": {
+        "text_to_video": false,
+        "image_to_video": true,
+        "video_to_video": false,
+        "audio_generation": false
+      },
+      "parameters": {
+        "required": ["prompt", "image_url"],
+        "optional": {
+          "resolution": {
+            "type": "enum",
+            "default": "720p",
+            "enum_values": ["480p", "720p"],
+            "description": "Output resolution"
+          },
+          "num_frames": {
+            "type": "integer",
+            "default": 81,
+            "min": 81,
+            "max": 100,
+            "description": "Number of frames"
+          },
+          "seed": {
+            "type": "integer",
+            "default": null,
+            "description": "Random seed for reproducibility"
+          },
+          "enable_safety_checker": {
+            "type": "boolean",
+            "default": true,
+            "description": "Enable content filtering"
+          }
+        }
+      },
+      "pricing": {
+        "unit": "video",
+        "price_usd": 0.20,
+        "tier_pricing": {
+          "480p": 0.20,
+          "720p": 0.40
+        }
+      },
+      "output": {
+        "type": "video",
+        "max_resolution": {"width": 1280, "height": 720},
+        "max_duration_seconds": 6,
+        "frame_rate": 16,
+        "formats": ["mp4"]
+      },
+      "generation_time": "30-60 seconds",
+      "notes": "Fast and affordable image-to-video. Good for quick animations."
+    },
+
+    "hunyuan": {
+      "id": "hunyuan",
+      "name": "Hunyuan Video",
+      "endpoint": "fal-ai/hunyuan-video",
+      "provider": "Tencent",
+      "version": "1.0",
+      "speed_tier": "standard",
+      "quality_tier": "high",
+      "capabilities": {
+        "text_to_video": true,
+        "image_to_video": false,
+        "video_to_video": true,
+        "audio_generation": false
+      },
+      "parameters": {
+        "required": ["prompt"],
+        "optional": {
+          "aspect_ratio": {
+            "type": "enum",
+            "default": "16:9",
+            "enum_values": ["16:9", "9:16"],
+            "description": "Video aspect ratio"
+          },
+          "resolution": {
+            "type": "enum",
+            "default": "720p",
+            "enum_values": ["480p", "580p", "720p"],
+            "description": "Output resolution"
+          },
+          "num_frames": {
+            "type": "integer",
+            "default": 129,
+            "enum_values": [85, 129],
+            "description": "Frame count"
+          },
+          "num_inference_steps": {
+            "type": "integer",
+            "default": 30,
+            "min": 2,
+            "max": 30,
+            "description": "Quality steps"
+          },
+          "pro_mode": {
+            "type": "boolean",
+            "default": false,
+            "description": "2x quality, 2x cost"
+          },
+          "video_url": {
+            "type": "string",
+            "default": null,
+            "description": "Input video for V2V mode"
+          },
+          "strength": {
+            "type": "float",
+            "default": 0.7,
+            "min": 0.01,
+            "max": 1.0,
+            "description": "V2V transformation strength"
+          },
+          "seed": {
+            "type": "integer",
+            "default": null,
+            "description": "Random seed for reproducibility"
+          },
+          "enable_safety_checker": {
+            "type": "boolean",
+            "default": true,
+            "description": "Enable content filtering"
+          }
+        }
+      },
+      "pricing": {
+        "unit": "video",
+        "price_usd": 0.40,
+        "tier_pricing": {
+          "standard": 0.40,
+          "pro": 0.80
+        }
+      },
+      "output": {
+        "type": "video",
+        "max_resolution": {"width": 1280, "height": 720},
+        "max_duration_seconds": 5,
+        "frame_rate": 24,
+        "formats": ["mp4"]
+      },
+      "generation_time": "180-240 seconds",
+      "notes": "Open-weight model. Supports video-to-video transformation. Good for customization."
+    }
+  }
+}
